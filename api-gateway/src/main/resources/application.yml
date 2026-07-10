@@ -1,0 +1,31 @@
+server:
+  port: 8000
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: paciente-service
+          uri: lb://paciente-service
+          predicates:
+            - Path=/api/v1/pacientes/**, /api/v2/pacientes/**, /api/v2/especialidades/**, /auth/**
+
+        - id: medico-service
+          uri: lb://medico-service
+          predicates:
+            - Path=/api/medicos/**
+
+        - id: cita-service
+          uri: lb://cita-service
+          predicates:
+            - Path=/api/citas/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

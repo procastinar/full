@@ -1,0 +1,17 @@
+http://localhost:8082/doc/swagger-ui/index.html#/
+
+http://localhost:8083/doc/swagger-ui/index.html
+
+http://localhost:8080/doc/swagger-ui/index.html#/
+
+http://localhost:8080/api/v1/pacientes
+
+http://localhost:8080/api/v2/pacientes
+
+http://localhost:8761/
+
+
+postman
+
+http://localhost:8000/api/v2/especialidades
+

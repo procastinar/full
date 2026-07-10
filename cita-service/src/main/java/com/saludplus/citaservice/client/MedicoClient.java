@@ -1,0 +1,13 @@
+package com.saludplus.citaservice.client;
+
+import com.saludplus.citaservice.dto.MedicoDTO;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(name = "medico-service")
+public interface MedicoClient {
+
+    @GetMapping("/api/medicos/{id}")
+    MedicoDTO getMedicoById(@PathVariable("id") Long id);
+}
